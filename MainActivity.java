@@ -32,11 +32,15 @@ public class MainActivity extends BridgeActivity {
         @JavascriptInterface
         public void vibrate(int ms) {
             if (vibrator == null || !vibrator.hasVibrator()) return;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                vibrator.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
-            } else {
-                vibrator.vibrate(ms);
-            }
+            try {
+                vibrator.cancel();
+                int duration = Math.max(ms, 45);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                    vibrator.vibrate(VibrationEffect.createOneShot(duration, 255));
+                } else {
+                    vibrator.vibrate(duration);
+                }
+            } catch (Exception ignored) {}
         }
     }
 }

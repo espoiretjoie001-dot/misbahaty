@@ -19,7 +19,6 @@ public class MainActivity extends BridgeActivity {
             if (status == TextToSpeech.SUCCESS) {
                 int res = tts.setLanguage(new Locale("ar"));
                 if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    // محاولة لغة عربية عامة
                     tts.setLanguage(new Locale("ar", "SA"));
                 }
                 tts.setSpeechRate(0.95f);

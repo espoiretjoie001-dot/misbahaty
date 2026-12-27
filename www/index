@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b14">
+<title>المسبحة والأذكار</title>
+<style>
+:root{
+  --bg1:#060a13;
+  --bg2:#0f172a;
+  --glass:rgba(20, 30, 48, 0.76);
+  --glass-border:rgba(255, 255, 255, 0.12);
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --primary:#38bdf8;
+  --primary-glow:rgba(56, 189, 248, 0.38);
+  --accent:#f59e0b;
+  --success:#10b981;
+}
+body[data-theme="classic"]{
+  --bg1:#080c14; --bg2:#111827;
+  --glass:rgba(24, 32, 48, 0.80);
+  --primary:#38bdf8; --primary-glow:rgba(56,189,248,0.38);
+  --accent:#f59e0b; --success:#10b981;
+}
+body[data-theme="gold"]{
+  --bg1:#140f08; --bg2:#241a0c;
+  --glass:rgba(42, 30, 15, 0.80);
+  --glass-border:rgba(245, 200, 110, 0.22);
+  --text:#fff7e6; --muted:#d4b483;
+  --primary:#eab308; --primary-glow:rgba(234,179,8,0.38);
+  --accent:#fbbf24; --success:#22c55e;
+}
+body[data-theme="emerald"]{
+  --bg1:#04120d; --bg2:#0a241b;
+  --glass:rgba(12, 38, 28, 0.80);
+  --glass-border:rgba(52, 211, 153, 0.2);
+  --text:#ecfdf5; --muted:#86efac;
+  --primary:#34d399; --primary-glow:rgba(52,211,153,0.38);
+  --accent:#fbbf24; --success:#10b981;
+}
+body[data-theme="ocean"]{
+  --bg1:#031322; --bg2:#082742;
+  --glass:rgba(10, 36, 62, 0.80);
+  --glass-border:rgba(56, 189, 248, 0.22);
+  --text:#e0f2fe; --muted:#7dd3fc;
+  --primary:#0ea5e9; --primary-glow:rgba(14,165,233,0.42);
+  --accent:#38bdf8; --success:#2dd4bf;
+}
+body[data-theme="rose"]{
+  --bg1:#1a0710; --bg2:#2d0f1e;
+  --glass:rgba(58, 18, 38, 0.80);
+  --glass-border:rgba(251, 113, 133, 0.22);
+  --text:#fff1f2; --muted:#fda4af;
+  --primary:#fb7185; --primary-glow:rgba(251,113,133,0.38);
+  --accent:#f472b6; --success:#4ade80;
+}
+body[data-theme="purple"]{
+  --bg1:#0d061c; --bg2:#1c0f36;
+  --glass:rgba(34, 18, 66, 0.80);
+  --glass-border:rgba(168, 85, 247, 0.22);
+  --text:#f3e8ff; --muted:#c4b5fd;
+  --primary:#a855f7; --primary-glow:rgba(168,85,247,0.42);
+  --accent:#e879f9; --success:#34d399;
+}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;height:100%;overflow:hidden;
+  background:var(--bg1);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  user-select:none;
+  transition:background .3s,color .3s;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(circle at 15% 15%, var(--primary-glow), transparent 45%),
+    radial-gradient(circle at 85% 85%, rgba(245, 158, 11, 0.12), transparent 45%),
+    linear-gradient(160deg, var(--bg2), var(--bg1));
+  transition:background .3s;
+}
+
+.app{
+  height:100dvh;max-width:500px;margin:auto;
+  display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 20px);
+  gap:9px;
+}
+
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  flex:none;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-icon{
+  width:42px;height:42px;border-radius:13px;
+  background:linear-gradient(135deg, var(--primary), #0284c7);
+  display:grid;place-items:center;
+  font-size:21px;color:#04101e;
+  box-shadow:0 6px 20px var(--primary-glow);
+}
+.brand h1{font-size:16px;margin:0;font-weight:800}
+.brand p{font-size:11px;margin:0;color:var(--muted)}
+.icon-btn{
+  width:44px;height:44px;border-radius:14px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:var(--primary);font-size:21px;
+  display:grid;place-items:center;cursor:pointer;
+  touch-action:manipulation;transition:.2s;
+}
+.icon-btn:active{transform:scale(.92)}
+
+.segmented{
+  display:flex;padding:4px;gap:4px;flex:none;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);
+  border-radius:16px;
+}
+.seg-btn{
+  flex:1;padding:10px;border:0;background:transparent;
+  color:var(--muted);font-size:13px;font-weight:700;
+  border-radius:12px;cursor:pointer;transition:.25s;
+  touch-action:manipulation;
+}
+.seg-btn.active{
+  background:linear-gradient(135deg, var(--primary-glow), rgba(56,189,248,0.06));
+  color:#fff;
+  box-shadow:inset 0 0 0 1px var(--primary), 0 4px 12px #0004;
+}
+
+.sub-seg{display:flex;gap:8px;flex:none;justify-content:center}
+.sub-btn{
+  padding:6px 18px;border-radius:20px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  color:var(--muted);font-size:12px;font-weight:700;
+  cursor:pointer;transition:.2s;touch-action:manipulation;
+}
+.sub-btn.active{
+  background:var(--primary-glow);
+  border-color:var(--primary);
+  color:#fff;
+}
+
+.main-area{
+  flex:1;min-height:0;display:flex;flex-direction:column;
+}
+.pane{display:none;flex-direction:column;flex:1;min-height:0;gap:10px}
+.pane.active{display:flex}
+
+.tasbih-dhikrs{
+  display:flex;gap:8px;flex-wrap:wrap;justify-content:center;
+  flex:none;
+}
+.t-dhikr-btn{
+  padding:9px 15px;border-radius:20px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:var(--muted);font-size:13px;font-weight:700;
+  cursor:pointer;transition:.2s;touch-action:manipulation;
+}
+.t-dhikr-btn.active{
+  background:linear-gradient(135deg, var(--primary-glow), rgba(56,189,248,0.08));
+  border-color:var(--primary);
+  color:#fff;
+  box-shadow:0 4px 12px #0004;
+}
+
+.adhkar-card{
+  flex:1;min-height:0;
+  background:var(--glass);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:26px;
+  padding:24px 18px 18px;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  overflow-y:auto;
+  box-shadow:0 16px 40px #0007, inset 0 1px 0 #ffffff14;
+  position:relative;
+}
+.adhkar-card::before{
+  content:"";position:absolute;top:0;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg, transparent, var(--primary), transparent);
+  opacity:.7;
+}
+
+.float-area{
+  position:absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 70px;
+  width:100%;
+  pointer-events:none;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  z-index:5;
+}
+
+.adhkar-text{
+  font-size:clamp(19px, 5.6vw, 26px);
+  font-weight:700;line-height:2;text-align:center;
+  color:#fff;
+  text-shadow:0 2px 10px #0008;
+  margin-top: 18px;
+}
+.adhkar-badge{
+  align-self:center;margin-top:14px;
+  font-size:12px;color:var(--primary);
+  background:var(--primary-glow);
+  border:1px solid var(--primary);
+  padding:5px 18px;border-radius:20px;
+  font-weight:700;
+}
+
+.adhkar-nav{
+  flex:none;
+  position:relative;
+  direction:ltr;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--glass);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--glass-border);
+  border-radius:28px;
+  padding:12px 18px 14px;
+  margin-bottom:4px;
+  min-height:156px;
+  box-shadow:0 10px 30px #0006;
+}
+
+.adhkar-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:58px;height:58px;border-radius:18px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--glass-border);
+  color:var(--primary);
+  display:grid;place-items:center;cursor:pointer;
+  transition:.15s;touch-action:manipulation;
+}
+.adhkar-arrow svg{
+  width:28px;height:28px;display:block;pointer-events:none;
+}
+.adhkar-arrow:active{transform:translateY(-50%) scale(.92);background:var(--primary-glow)}
+.adhkar-arrow:disabled{opacity:.22;pointer-events:none}
+
+#adhkarPrev{
+  left:16px;
+}
+#adhkarNext{
+  right:16px;
+}
+
+.adhkar-center{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+}
+.adhkar-circle-wrap{
+  position:relative;width:120px;height:120px;display:grid;place-items:center;
+}
+.adhkar-circle-ring{
+  position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(var(--primary) 0deg, transparent 0deg);
+  mask:radial-gradient(circle, transparent 66%, #000 68%);
+  -webkit-mask:radial-gradient(circle, transparent 66%, #000 68%);
+  pointer-events:none;transition:background .2s;
+}
+.adhkar-circle{
+  width:108px;height:108px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, #1e293b, #0f172a);
+  border:2.5px solid var(--primary);
+  color:#fff;font-size:40px;font-weight:900;
+  display:grid;place-items:center;cursor:pointer;
+  box-shadow:0 0 24px var(--primary-glow), inset 0 2px 10px #0008;
+  transition:transform .15s;touch-action:manipulation;
+  position:relative;
+  direction:ltr;
+}
+.adhkar-circle:active{transform:scale(.93)}
+.adhkar-circle.done{
+  border-color:var(--success);
+  background:radial-gradient(circle at 30% 30%, #064e3b, #022c22);
+  color:var(--success);
+  box-shadow:0 0 28px rgba(16,185,129,0.5);
+  font-size:44px;
+}
+.adhkar-count-text{
+  font-size:12px;color:var(--muted);font-weight:700;
+  direction:ltr;
+}
+.adhkar-page{
+  font-size:13px;color:var(--primary);font-weight:800;
+  direction:ltr;letter-spacing:1px;
+}
+
+.float-num{
+  position:absolute;
+  top: 0;
+  left: 50%;
+  transform:translate(-50%, 0);
+  font-size:38px;
+  font-weight:900;
+  color:var(--primary);
+  opacity:.85;
+  pointer-events:none;
+  text-shadow:0 0 16px var(--primary);
+  animation:floatUp .8s ease-out forwards;
+}
+@keyframes floatUp{
+  0%{opacity:.85;transform:translate(-50%, 0) scale(.9)}
+  35%{opacity:.6;transform:translate(-50%, -30px) scale(1.1)}
+  100%{opacity:0;transform:translate(-50%, -60px) scale(1.3)}
+}
+
+#paneTasbih{align-items:center;justify-content:space-between;padding:4px 0}
+.tasbih-display{
+  font-size:clamp(24px, 7.5vw, 36px);
+  font-weight:800;color:var(--text);
+  text-align:center;
+  margin:4px 0;
+  text-shadow:0 0 22px var(--primary-glow);
+  flex:none;
+}
+.tasbih-ring-wrap{
+  position:relative;width:min(66vw, 245px);aspect-ratio:1;
+  display:grid;place-items:center;flex:none;
+}
+.tasbih-ring{
+  position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(var(--primary) 0deg, transparent 0deg);
+  mask:radial-gradient(circle, transparent 68%, #000 70%);
+  -webkit-mask:radial-gradient(circle, transparent 68%, #000 70%);
+  pointer-events:none;transition:background .2s;
+}
+.tasbih-btn{
+  width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #1e293b, #090d16);
+  border:2px solid var(--primary);
+  color:#fff;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  cursor:pointer;touch-action:manipulation;
+  box-shadow:0 14px 35px #000a, inset 0 2px 10px #ffffff1a;
+  transition:transform .1s;
+  direction:ltr;
+}
+.tasbih-btn:active{transform:scale(.95)}
+.tasbih-num{
+  font-size:clamp(48px, 14.5vw, 70px);
+  font-weight:900;line-height:1;
+  font-variant-numeric:tabular-nums;
+  pointer-events:none;
+}
+.tasbih-sub{
+  font-size:12px;color:var(--muted);margin-top:6px;
+  pointer-events:none;
+  direction:rtl;
+}
+.tasbih-stats{display:flex;gap:10px;width:100%;flex:none}
+.t-stat{
+  flex:1;background:var(--glass);
+  border:1px solid var(--glass-border);
+  border-radius:14px;padding:10px;text-align:center;
+}
+.t-stat b{display:block;font-size:20px;color:var(--primary)}
+.t-stat span{font-size:11px;color:var(--muted)}
+.t-progress{
+  width:100%;height:6px;border-radius:3px;
+  background:rgba(255,255,255,0.08);overflow:hidden;flex:none;
+}
+.t-progress-bar{
+  height:100%;width:0%;
+  background:linear-gradient(90deg, var(--primary), var(--accent));
+  transition:width .25s;
+}
+.tasbih-controls{display:flex;gap:8px;width:100%;flex:none}
+.t-ctrl{
+  flex:1;padding:12px;border-radius:14px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:var(--text);font-size:12px;font-weight:700;
+  cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:.25s;
+}
+.t-ctrl:active{transform:scale(.97)}
+
+/* زر القراءة: مضيء فقط عند التفعيل، ومطفأ عند الإيقاف */
+#tSpeakBtn{
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  color:var(--muted);
+  box-shadow:none;
+}
+#tSpeakBtn.active{
+  background:linear-gradient(135deg, var(--primary), #0284c7);
+  color:#04101e;
+  border-color:transparent;
+  box-shadow:0 0 18px var(--primary-glow), 0 6px 20px var(--primary-glow);
+  font-weight:800;
+}
+
+.modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(2,6,12,0.84);backdrop-filter:blur(8px);
+  display:none;place-items:center;padding:20px;
+}
+.modal.open{display:grid}
+.modal-box{
+  width:min(100%,420px);max-height:85dvh;overflow-y:auto;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  border:1px solid var(--glass-border);
+  border-radius:24px;padding:22px 18px;
+  box-shadow:0 24px 60px #000c;
+}
+.modal-box h3{margin:0 0 14px;font-size:18px;text-align:center;color:var(--primary)}
+.setting{
+  padding:12px 0;border-bottom:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.setting:last-of-type{border-bottom:0}
+.setting strong{font-size:13px;display:block}
+.setting small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.theme-btn{
+  padding:10px 4px;border-radius:12px;font-size:11px;font-weight:700;
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--glass-border);
+  color:var(--muted);cursor:pointer;touch-action:manipulation;
+}
+.theme-btn.active{border-color:var(--primary);color:#fff;background:var(--primary-glow)}
+.switch{position:relative;width:48px;height:26px;flex:none}
+.switch input{display:none}
+.switch span{
+  position:absolute;inset:0;border-radius:26px;
+  background:rgba(255,255,255,0.12);border:1px solid var(--glass-border);
+  cursor:pointer;transition:.25s;
+}
+.switch span::after{
+  content:"";position:absolute;top:3px;right:3px;
+  width:18px;height:18px;border-radius:50%;
+  background:#fff;transition:.25s;
+}
+.switch input:checked + span{background:var(--primary)}
+.switch input:checked + span::after{transform:translateX(-22px);background:#04101e}
+.modal-close{
+  width:100%;margin-top:16px;padding:13px;
+  border-radius:14px;border:0;
+  background:linear-gradient(135deg, var(--primary), #0284c7);
+  color:#04101e;font-weight:800;font-size:14px;cursor:pointer;
+  touch-action:manipulation;
+}
+
+.toast{
+  position:fixed;bottom:26px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:var(--primary);color:#04101e;
+  padding:11px 22px;border-radius:14px;
+  font-weight:800;font-size:13px;
+  box-shadow:0 10px 30px #0008;
+  transition:transform .25s;z-index:250;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:360px){
+  .adhkar-circle-wrap{width:108px;height:108px}
+  .adhkar-circle{width:96px;height:96px;font-size:34px}
+  .tasbih-num{font-size:44px}
+  .t-dhikr-btn{font-size:12px;padding:8px 12px}
+  .adhkar-arrow{width:50px;height:50px}
+  .adhkar-arrow svg{width:24px;height:24px}
+}
+</style>
+</head>
+<body data-theme="classic">
+
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-icon">✨</div>
+      <div>
+        <h1>المسبحة والأذكار</h1>
+        <p>سبح · اذكر · اطمئن</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="الإعدادات">⚙️</button>
+  </div>
+
+  <div class="segmented">
+    <button class="seg-btn active" data-pane="tasbih" type="button">📿 المسبحة</button>
+    <button class="seg-btn" data-pane="adhkar" type="button">🌅 الأذكار</button>
+  </div>
+
+  <div class="sub-seg" id="adhkarSubTabs" style="display:none">
+    <button class="sub-btn active" data-period="morning" type="button">☀️ الصباح</button>
+    <button class="sub-btn" data-period="evening" type="button">🌙 المساء</button>
+  </div>
+
+  <div class="main-area">
+    <!-- ===== TASBIH ===== -->
+    <div class="pane active" id="paneTasbih">
+      <div class="tasbih-dhikrs" id="tasbihDhikrs"></div>
+
+      <div class="tasbih-display" id="tasbihDisplay">سُبْحَانَ اللَّهِ</div>
+
+      <div class="tasbih-ring-wrap">
+        <div class="tasbih-ring" id="tasbihRing"></div>
+        <button class="tasbih-btn" id="tasbihBtn" type="button">
+          <div class="tasbih-num" id="tasbihNum">0</div>
+          <div class="tasbih-sub" id="tasbihSub">0 / 100</div>
+        </button>
+      </div>
+
+      <div class="tasbih-stats">
+        <div class="t-stat"><b id="tRound">0</b><span>الدورات</span></div>
+        <div class="t-stat"><b id="tTotal">0</b><span>المجموع</span></div>
+      </div>
+
+      <div class="t-progress"><div class="t-progress-bar" id="tProgress"></div></div>
+
+      <div class="tasbih-controls">
+        <button class="t-ctrl" id="tReset" type="button">↺ تصفير</button>
+        <button class="t-ctrl" id="tUndo" type="button">↶ تراجع</button>
+        <button class="t-ctrl" id="tSpeakBtn" type="button">🔊 قراءة</button>
+      </div>
+    </div>
+
+    <!-- ===== ADHKAR ===== -->
+    <div class="pane" id="paneAdhkar">
+      <div class="adhkar-card" id="adhkarCard">
+        <div class="float-area" id="floatArea"></div>
+
+        <div class="adhkar-text" id="adhkarText"></div>
+        <div class="adhkar-badge" id="adhkarBadge">مرة واحدة</div>
+      </div>
+
+      <div class="adhkar-nav">
+        <button class="adhkar-arrow" id="adhkarPrev" type="button" aria-label="السابق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="adhkar-center">
+          <div class="adhkar-circle-wrap" id="adhkarCircleWrap">
+            <div class="adhkar-circle-ring" id="adhkarRing"></div>
+            <button class="adhkar-circle" id="adhkarCircle" type="button">0</button>
+          </div>
+          <div class="adhkar-count-text" id="adhkarCountText">0 / 1</div>
+          <div class="adhkar-page" id="adhkarPage">1 / 24</div>
+        </div>
+
+        <button class="adhkar-arrow" id="adhkarNext" type="button" aria-label="التالي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SETTINGS MODAL ===== -->
+<div class="modal" id="settingsModal">
+  <div class="modal-box">
+    <h3>⚙️ الإعدادات</h3>
+
+    <div class="setting">
+      <div>
+        <strong>الاهتزاز</strong>
+        <small>اهتزاز خفيف عند العدّ</small>
+      </div>
+      <label class="switch"><input type="checkbox" id="setVibrate" checked><span></span></label>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>صوت النقر</strong>
+        <small>نقرة خفيفة عند الضغط</small>
+      </div>
+      <label class="switch"><input type="checkbox" id="setSound" checked><span></span></label>
+    </div>
+
+    <div class="setting">
+      <div>
+        <strong>القراءة الصوتية (لذوي الإعاقة البصرية)</strong>
+        <small>قراءة الذكر والعدّ صوتياً بدون إنترنت</small>
+      </div>
+      <label class="switch"><input type="checkbox" id="setSpeech"><span></span></label>
+    </div>
+
+    <div class="setting" style="flex-direction:column;align-items:stretch">
+      <strong>المظهر (الثيمات)</strong>
+      <div class="theme-grid">
+        <button class="theme-btn active" data-theme="classic" type="button">كلاسيكي</button>
+        <button class="theme-btn" data-theme="gold" type="button">ذهبي</button>
+        <button class="theme-btn" data-theme="emerald" type="button">زمردي</button>
+        <button class="theme-btn" data-theme="ocean" type="button">محيط</button>
+        <button class="theme-btn" data-theme="rose" type="button">وردي</button>
+        <button class="theme-btn" data-theme="purple" type="button">بنفسجي</button>
+      </div>
+    </div>
+
+    <button class="modal-close" id="closeSettings" type="button">إغلاق</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TASBIH_DHIKRS = [
+  { id: 'subhan', text: 'سُبْحَانَ اللَّهِ', short: 'سبحان الله' },
+  { id: 'hamd', text: 'الْحَمْدُ لِلَّهِ', short: 'الحمد لله' },
+  { id: 'akbar', text: 'اللَّهُ أَكْبَرُ', short: 'الله أكبر' },
+  { id: 'tahlil', text: 'لَا إِلَهَ إِلَّا اللَّهُ', short: 'لا إله إلا الله' },
+  { id: 'istighfar', text: 'أَسْتَغْفِرُ اللَّهَ', short: 'أستغفر الله' },
+  { id: 'hawla', text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', short: 'لا حول ولا قوة' },
+];
+
+const ADHKAR = {
+  morning: [
+    { text: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 1 },
+    { text: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', count: 3 },
+    { text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ', count: 3 },
+    { text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ', count: 3 },
+    { text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', count: 1 },
+    { text: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ', count: 1 },
+    { text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', count: 1 },
+    { text: 'اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', count: 4 },
+    { text: 'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', count: 1 },
+    { text: 'حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ', count: 7 },
+    { text: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ', count: 3 },
+    { text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', count: 10 },
+    { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', count: 100 },
+    { text: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', count: 100 },
+    { text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', count: 10 },
+    { text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', count: 3 },
+    { text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا', count: 3 },
+    { text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ', count: 1 },
+    { text: 'أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', count: 1 },
+    { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', count: 1 },
+    { text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', count: 3 },
+    { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ', count: 3 },
+    { text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ', count: 1 },
+    { text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', count: 1 },
+    { text: 'اللَّهُمَّ لَا إِلَهَ إِلَّا أَنْتَ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، خَالِقَ كُلِّ شَيْءٍ وَمَلِيكَهُ وَمَالِكَهُ، أَعُوذُ بِكَ مِنَ الشَّيْطَانِ وَشِرْكِهِ', count: 1 },
+    { text: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ', count: 10 }
+  ],
+  evening: [
+    { text: 'اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ، لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ، لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ، مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ، يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ، وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ، وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ، وَلَا يَئُودُهُ حِفْظُهُمَا، وَهُوَ الْعَلِيُّ الْعَظِيمُ', count: 1 },
+    { text: 'قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ', count: 3 },
+    { text: 'قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِنْ شَرِّ مَا خَلَقَ ۝ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِنْ شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ', count: 3 },
+    { text: 'قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ', count: 3 },
+    { text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ', count: 1 },
+    { text: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ', count: 1 },
+    { text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ', count: 1 },
+    { text: 'اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ', count: 4 },
+    { text: 'اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ', count: 1 },
+    { text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ', count: 3 },
+    { text: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ', count: 3 },
+    { text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا', count: 3 },
+    { text: 'لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ', count: 10 },
+    { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', count: 100 },
+    { text: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', count: 100 },
+    { text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ', count: 10 },
+    { text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ', count: 1 },
+    { text: 'أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ', count: 1 },
+    { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا', count: 1 },
+    { text: 'أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ الَّذِي لَا إِلَهَ إِلَّا هُوَ الْحَيَّ الْقَيُّومَ وَأَتُوبُ إِلَيْهِ', count: 3 },
+    { text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ، عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ', count: 3 },
+    { text: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ', count: 1 },
+    { text: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، عَلَيْكَ تَوَكَّلْتُ، وَأَنْتَ رَبُّ الْعَرْشِ الْعَظِيمِ، مَا شَاءَ اللَّهُ كَانَ، وَمَا لَمْ يَشَأْ لَمْ يَكُنْ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ الْعَلِيِّ الْعَظِيمِ', count: 1 },
+    { text: 'اللَّهُمَّ لَا إِلَهَ إِلَّا أَنْتَ، رَبَّنَا وَرَبَّ كُلِّ شَيْءٍ، خَالِقَ كُلِّ شَيْءٍ وَمَلِيكَهُ وَمَالِكَهُ، أَعُوذُ بِكَ مِنَ الشَّيْطَانِ وَشِرْكِهِ', count: 1 },
+    { text: 'سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ', count: 10 }
+  ]
+};
+
+const $ = id => document.getElementById(id);
+
+let state = {
+  pane: 'tasbih',
+  tDhikrId: TASBIH_DHIKRS[0].id,
+  tCount: 0, tRound: 0, tTotal: 0, tTarget: 100,
+  vibrateOn: true,
+  soundOn: true,
+  speechOn: false,
+  theme: 'classic',
+  period: 'morning',
+  adhkarIndex: 0,
+  adhkarCounts: {
+    morning: ADHKAR.morning.map(() => 0),
+    evening: ADHKAR.evening.map(() => 0)
+  }
+};
+
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('tasbih_adhkar_v7') || '{}');
+    Object.assign(state, s);
+    if (!state.adhkarCounts) state.adhkarCounts = { morning: [], evening: [] };
+    if (!state.adhkarCounts.morning || state.adhkarCounts.morning.length !== ADHKAR.morning.length)
+      state.adhkarCounts.morning = ADHKAR.morning.map(() => 0);
+    if (!state.adhkarCounts.evening || state.adhkarCounts.evening.length !== ADHKAR.evening.length)
+      state.adhkarCounts.evening = ADHKAR.evening.map(() => 0);
+  } catch (e) {}
+}
+
+function saveState() {
+  try { localStorage.setItem('tasbih_adhkar_v7', JSON.stringify(state)); } catch (e) {}
+}
+
+let audioCtx = null;
+function playClick() {
+  if (!state.soundOn) return;
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.frequency.value = 880; osc.type = 'sine';
+    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.07);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + 0.07);
+  } catch (e) {}
+}
+
+function vibrate(ms = 15) {
+  if (!state.vibrateOn) return;
+  try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+}
+
+/* ===== القراءة الصوتية بدون إنترنت (3 مسارات) ===== */
+let arabicVoice = null;
+let voicesReady = false;
+
+function refreshVoices() {
+  if (!('speechSynthesis' in window)) return;
+  const list = window.speechSynthesis.getVoices() || [];
+  if (list.length) voicesReady = true;
+  arabicVoice =
+    list.find(v => /^ar/i.test(v.lang || '')) ||
+    list.find(v => /arab|ar-|majed|tariq|laila|zeina/i.test((v.name || '') + ' ' + (v.lang || ''))) ||
+    null;
+}
+
+if ('speechSynthesis' in window) {
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+  setTimeout(refreshVoices, 300);
+  setTimeout(refreshVoices, 1200);
+}
+
+function speak(text, force = false) {
+  if (!state.speechOn && !force) return;
+
+  // 1) إذا كان التطبيق يعمل داخل APK مع جسر AndroidTTS
+  if (window.AndroidTTS && typeof window.AndroidTTS.speak === 'function') {
+    try {
+      window.AndroidTTS.speak(String(text));
+      return;
+    } catch (e) {}
+  }
+
+  // 2) محرك المتصفح / WebView
+  if (!('speechSynthesis' in window)) {
+    if (force) showToast('القراءة الصوتية غير مدعومة في هذه البيئة (تحتاج APK أو متصفح يدعم النطق)');
+    return;
+  }
+
+  try {
+    window.speechSynthesis.cancel();
+    refreshVoices();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = 'ar-SA';
+    if (arabicVoice) u.voice = arabicVoice;
+    u.rate = 0.95;
+    u.pitch = 1;
+    u.volume = 1;
+
+    // بعض المتصفحات تتطلب تأخيراً بسيطاً بعد cancel
+    setTimeout(() => {
+      try {
+        window.speechSynthesis.speak(u);
+        if (force) showToast('جارٍ تشغيل القراءة الصوتية');
+      } catch (e) {
+        if (force) showToast('تعذر تشغيل الصوت');
+      }
+    }, 30);
+  } catch (e) {
+    if (force) showToast('تعذر تشغيل الصوت');
+  }
+}
+
+function speakCurrentAdhkar() {
+  const item = ADHKAR[state.period][state.adhkarIndex];
+  if (!item) return;
+  speak(item.text, false);
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+/* تحديث شكل زر القراءة (يضيء فقط عند التفعيل) */
+function updateSpeakBtn() {
+  const b = $('tSpeakBtn');
+  if (!b) return;
+  b.classList.toggle('active', state.speechOn);
+  b.textContent = state.speechOn ? '🔊 القراءة مفعّلة' : '🔇 القراءة متوقفة';
+  $('setSpeech').checked = state.speechOn;
+}
+
+document.querySelectorAll('.seg-btn').forEach(btn => {
+  btn.onclick = () => {
+    const pane = btn.dataset.pane;
+    state.pane = pane;
+    document.querySelectorAll('.seg-btn').forEach(x => x.classList.toggle('active', x === btn));
+    $('paneTasbih').classList.toggle('active', pane === 'tasbih');
+    $('paneAdhkar').classList.toggle('active', pane === 'adhkar');
+    $('adhkarSubTabs').style.display = pane === 'adhkar' ? 'flex' : 'none';
+    saveState();
+    if (pane === 'adhkar') {
+      renderAdhkar();
+      if (state.speechOn) speakCurrentAdhkar();
+    } else {
+      const d = TASBIH_DHIKRS.find(x => x.id === state.tDhikrId) || TASBIH_DHIKRS[0];
+      if (state.speechOn) speak(d.text);
+    }
+  };
+});
+
+document.querySelectorAll('.sub-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.period = btn.dataset.period;
+    state.adhkarIndex = 0;
+    document.querySelectorAll('.sub-btn').forEach(x => x.classList.toggle('active', x === btn));
+    renderAdhkar();
+    saveState();
+    if (state.speechOn) speakCurrentAdhkar();
+  };
+});
+
+function renderTasbihTabs() {
+  const host = $('tasbihDhikrs');
+  host.innerHTML = '';
+  TASBIH_DHIKRS.forEach(d => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 't-dhikr-btn' + (d.id === state.tDhikrId ? ' active' : '');
+    b.textContent = d.short;
+    b.onclick = () => {
+      state.tDhikrId = d.id;
+      state.tCount = 0;
+      renderTasbih();
+      saveState();
+      if (state.speechOn) speak(d.text);
+    };
+    host.append(b);
+  });
+}
+
+function renderTasbih() {
+  const d = TASBIH_DHIKRS.find(x => x.id === state.tDhikrId) || TASBIH_DHIKRS[0];
+  $('tasbihDisplay').textContent = d.text;
+  $('tasbihNum').textContent = state.tCount;
+  $('tRound').textContent = state.tRound;
+  $('tTotal').textContent = state.tTotal;
+
+  const target = state.tTarget;
+  const pct = target > 0 ? Math.min(1, state.tCount / target) : 0;
+  const deg = pct * 360;
+  $('tasbihRing').style.background = `conic-gradient(var(--primary) ${deg}deg, transparent ${deg}deg)`;
+  $('tProgress').style.width = (pct * 100) + '%';
+
+  if (target > 0 && state.tCount >= target) {
+    $('tasbihSub').textContent = '✓ أكملت الهدف';
+  } else if (target > 0) {
+    $('tasbihSub').textContent = `${state.tCount} / ${target}`;
+  } else {
+    $('tasbihSub').textContent = 'اضغط للعدّ';
+  }
+}
+
+$('tasbihBtn').onclick = () => {
+  state.tCount++;
+  state.tTotal++;
+  vibrate(15);
+  playClick();
+  if (state.speechOn) speak(`${state.tCount}`);
+  if (state.tTarget > 0 && state.tCount >= state.tTarget) {
+    state.tRound++;
+    state.tCount = 0;
+    vibrate(80);
+    showToast(`✓ أكملت ${state.tTarget} — الدورات: ${state.tRound}`);
+  }
+  renderTasbih();
+  saveState();
+};
+
+$('tUndo').onclick = () => {
+  if (state.tCount > 0) {
+    state.tCount--;
+    state.tTotal = Math.max(0, state.tTotal - 1);
+  } else if (state.tRound > 0) {
+    state.tRound--;
+    state.tCount = state.tTarget > 0 ? state.tTarget - 1 : 0;
+    state.tTotal = Math.max(0, state.tTotal - 1);
+  }
+  renderTasbih();
+  saveState();
+};
+
+$('tReset').onclick = () => {
+  if (state.tCount === 0 && state.tRound === 0) return;
+  if (!confirm('هل تريد تصفير العدّاد؟')) return;
+  state.tCount = 0;
+  state.tRound = 0;
+  state.tTotal = 0;
+  renderTasbih();
+  saveState();
+  showToast('تم التصفير');
+};
+
+$('tSpeakBtn').onclick = () => {
+  state.speechOn = !state.speechOn;
+  updateSpeakBtn();
+  saveState();
+  if (state.speechOn) {
+    refreshVoices();
+    const d = TASBIH_DHIKRS.find(x => x.id === state.tDhikrId) || TASBIH_DHIKRS[0];
+    speak(`تم تفعيل القراءة الصوتية. ${d.text}`, true);
+  } else {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    if (window.AndroidTTS && window.AndroidTTS.stop) {
+      try { window.AndroidTTS.stop(); } catch (e) {}
+    }
+    showToast('القراءة الصوتية متوقفة');
+  }
+};
+
+function countText(n) {
+  if (n === 1) return 'مرة واحدة';
+  if (n === 2) return 'مرتان';
+  if (n <= 10) return `${n} مرات`;
+  return `${n} مرة`;
+}
+
+function spawnFloatNumber(text) {
+  const area = $('floatArea');
+  if (!area) return;
+  const el = document.createElement('div');
+  el.className = 'float-num';
+  el.textContent = text;
+  area.append(el);
+  setTimeout(() => el.remove(), 850);
+}
+
+function renderAdhkar() {
+  const list = ADHKAR[state.period];
+  if (state.adhkarIndex < 0) state.adhkarIndex = 0;
+  if (state.adhkarIndex >= list.length) state.adhkarIndex = list.length - 1;
+
+  const item = list[state.adhkarIndex];
+  const c = state.adhkarCounts[state.period][state.adhkarIndex];
+  const isDone = c >= item.count;
+
+  $('adhkarText').textContent = item.text;
+  $('adhkarBadge').textContent = countText(item.count);
+  $('adhkarPage').textContent = `${state.adhkarIndex + 1} / ${list.length}`;
+  $('adhkarCountText').textContent = isDone ? '✓ مكتمل' : `${c} / ${item.count}`;
+
+  const circle = $('adhkarCircle');
+  circle.textContent = isDone ? '✓' : c;
+  circle.classList.toggle('done', isDone);
+
+  const pct = Math.min(1, c / item.count);
+  const deg = pct * 360;
+  $('adhkarRing').style.background = `conic-gradient(var(--primary) ${deg}deg, transparent ${deg}deg)`;
+
+  $('adhkarPrev').disabled = state.adhkarIndex === 0;
+  $('adhkarNext').disabled = state.adhkarIndex === list.length - 1;
+  $('adhkarCard').scrollTop = 0;
+}
+
+function adhkarIncrement() {
+  const list = ADHKAR[state.period];
+  const item = list[state.adhkarIndex];
+  const c = state.adhkarCounts[state.period][state.adhkarIndex];
+  if (c >= item.count) return;
+
+  state.adhkarCounts[state.period][state.adhkarIndex]++;
+  const newCount = state.adhkarCounts[state.period][state.adhkarIndex];
+
+  vibrate(15);
+  playClick();
+  spawnFloatNumber(newCount);
+
+  if (state.speechOn) speak(`${newCount}`);
+
+  if (newCount >= item.count) {
+    vibrate(80);
+    saveState();
+    renderAdhkar();
+    showToast('✓ أحسنت، انتقل للذكر التالي');
+
+    if (state.adhkarIndex < list.length - 1) {
+      setTimeout(() => {
+        state.adhkarIndex++;
+        saveState();
+        renderAdhkar();
+        if (state.speechOn) speakCurrentAdhkar();
+      }, 950);
+    }
+  } else {
+    saveState();
+    renderAdhkar();
+  }
+}
+
+$('adhkarCircle').onclick = adhkarIncrement;
+
+$('adhkarNext').onclick = () => {
+  const list = ADHKAR[state.period];
+  if (state.adhkarIndex < list.length - 1) {
+    state.adhkarIndex++;
+    saveState();
+    renderAdhkar();
+    if (state.speechOn) speakCurrentAdhkar();
+  }
+};
+$('adhkarPrev').onclick = () => {
+  if (state.adhkarIndex > 0) {
+    state.adhkarIndex--;
+    saveState();
+    renderAdhkar();
+    if (state.speechOn) speakCurrentAdhkar();
+  }
+};
+
+$('settingsBtn').onclick = () => {
+  $('setVibrate').checked = state.vibrateOn;
+  $('setSound').checked = state.soundOn;
+  $('setSpeech').checked = state.speechOn;
+  document.querySelectorAll('.theme-btn').forEach(b =>
+    b.classList.toggle('active', b.dataset.theme === state.theme));
+  $('settingsModal').classList.add('open');
+};
+$('closeSettings').onclick = () => $('settingsModal').classList.remove('open');
+$('settingsModal').onclick = e => {
+  if (e.target.id === 'settingsModal') e.target.classList.remove('open');
+};
+
+$('setVibrate').onchange = e => {
+  state.vibrateOn = e.target.checked;
+  if (state.vibrateOn) vibrate(40);
+  saveState();
+};
+$('setSound').onchange = e => {
+  state.soundOn = e.target.checked;
+  saveState();
+};
+$('setSpeech').onchange = e => {
+  state.speechOn = e.target.checked;
+  updateSpeakBtn();
+  if (state.speechOn) {
+    refreshVoices();
+    if (state.pane === 'adhkar') speakCurrentAdhkar();
+    else {
+      const d = TASBIH_DHIKRS.find(x => x.id === state.tDhikrId);
+      speak(d.text);
+    }
+  } else {
+    try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {}
+    if (window.AndroidTTS && window.AndroidTTS.stop) {
+      try { window.AndroidTTS.stop(); } catch (e) {}
+    }
+  }
+  saveState();
+};
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.onclick = () => {
+    state.theme = btn.dataset.theme;
+    document.body.dataset.theme = state.theme;
+    document.querySelectorAll('.theme-btn').forEach(x =>
+      x.classList.toggle('active', x === btn));
+    saveState();
+  };
+});
+
+loadState();
+document.body.dataset.theme = state.theme || 'classic';
+
+document.querySelectorAll('.seg-btn').forEach(x =>
+  x.classList.toggle('active', x.dataset.pane === state.pane));
+$('paneTasbih').classList.toggle('active', state.pane === 'tasbih');
+$('paneAdhkar').classList.toggle('active', state.pane === 'adhkar');
+$('adhkarSubTabs').style.display = state.pane === 'adhkar' ? 'flex' : 'none';
+
+document.querySelectorAll('.sub-btn').forEach(x =>
+  x.classList.toggle('active', x.dataset.period === state.period));
+document.querySelectorAll('.theme-btn').forEach(x =>
+  x.classList.toggle('active', x.dataset.theme === state.theme));
+
+updateSpeakBtn();
+renderTasbihTabs();
+renderTasbih();
+renderAdhkar();
+</script>
+</body>
+</html>

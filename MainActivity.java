@@ -17,7 +17,12 @@ public class MainActivity extends BridgeActivity {
 
         tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
-                tts.setLanguage(new Locale("ar"));
+                int res = tts.setLanguage(new Locale("ar"));
+                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
+                    // محاولة لغة عربية عامة
+                    tts.setLanguage(new Locale("ar", "SA"));
+                }
+                tts.setSpeechRate(0.95f);
                 ttsReady = true;
             }
         });

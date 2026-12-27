@@ -1,0 +1,9 @@
+{
+  "appId": "com.yourname.tasbih",
+  "appName": "المسبحة والأذكار",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true
+  }
+}

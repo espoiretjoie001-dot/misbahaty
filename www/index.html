@@ -19,7 +19,6 @@
   --success:#10b981;
 }
 
-/* الثيمات الأساسية */
 body[data-theme="classic"]{
   --bg1:#080c14; --bg2:#111827;
   --glass:rgba(24, 32, 48, 0.80);
@@ -45,7 +44,6 @@ body[data-theme="emerald"]{
   --accent:#fbbf24; --success:#10b981;
 }
 
-/* ثيم جلدي حقيقي */
 body[data-theme="leather"]{
   --bg1:#1c100a; --bg2:#2e1a10;
   --glass:rgba(52, 30, 18, 0.88);
@@ -59,10 +57,11 @@ body[data-theme="leather"]{
     repeating-linear-gradient(-45deg, #ffffff08 0 1px, transparent 1px 4px),
     linear-gradient(145deg, #321c11, #190e08);
 }
-body[data-theme="leather"] .card,
 body[data-theme="leather"] .adhkar-card,
 body[data-theme="leather"] .adhkar-nav,
-body[data-theme="leather"] .workspace {
+body[data-theme="leather"] .segmented,
+body[data-theme="leather"] .t-stat,
+body[data-theme="leather"] .tasbih-target-row {
   background:
     repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 4px),
     linear-gradient(145deg, #4a2a18, #2b170d);
@@ -70,7 +69,6 @@ body[data-theme="leather"] .workspace {
   box-shadow: inset 0 0 18px #00000088, 0 12px 30px #0009;
 }
 
-/* ثيم معدني حقيقي */
 body[data-theme="metal"]{
   --bg1:#121519; --bg2:#22262c;
   --glass:rgba(42, 47, 54, 0.85);
@@ -82,9 +80,11 @@ body[data-theme="metal"]{
     repeating-linear-gradient(90deg, #ffffff08 0 1px, transparent 1px 3px),
     linear-gradient(160deg, #2b3037, #13161a 55%, #23272e);
 }
-body[data-theme="metal"] .card,
 body[data-theme="metal"] .adhkar-card,
-body[data-theme="metal"] .adhkar-nav {
+body[data-theme="metal"] .adhkar-nav,
+body[data-theme="metal"] .segmented,
+body[data-theme="metal"] .t-stat,
+body[data-theme="metal"] .tasbih-target-row {
   background:
     repeating-linear-gradient(0deg, #ffffff0a 0 1px, transparent 1px 3px),
     linear-gradient(145deg, #464d56, #1d2126 60%, #343941);
@@ -97,7 +97,6 @@ body[data-theme="metal"] .adhkar-circle {
   border: 2px solid #cbd5e1;
 }
 
-/* ثيم خشبي حقيقي */
 body[data-theme="wood"]{
   --bg1:#1f130b; --bg2:#332013;
   --glass:rgba(56, 36, 22, 0.86);
@@ -110,9 +109,11 @@ body[data-theme="wood"]{
     repeating-linear-gradient(2deg, transparent 0 28px, #ffffff0a 29px, transparent 32px),
     linear-gradient(145deg, #4f311c, #1f1209 72%);
 }
-body[data-theme="wood"] .card,
 body[data-theme="wood"] .adhkar-card,
-body[data-theme="wood"] .adhkar-nav {
+body[data-theme="wood"] .adhkar-nav,
+body[data-theme="wood"] .segmented,
+body[data-theme="wood"] .t-stat,
+body[data-theme="wood"] .tasbih-target-row {
   background:
     repeating-linear-gradient(91deg, #ffffff0a 0 2px, transparent 2px 9px),
     repeating-linear-gradient(2deg, #00000018 0 1px, transparent 1px 14px),
@@ -121,7 +122,6 @@ body[data-theme="wood"] .adhkar-nav {
   box-shadow: inset 0 1px 0 #ffffff24, 0 12px 30px #0009;
 }
 
-/* ثيم زجاج مضبب حقيقي */
 body[data-theme="glass"]{
   --bg1:#0a1626; --bg2:#162b42;
   --glass:rgba(255, 255, 255, 0.11);
@@ -135,7 +135,6 @@ body[data-theme="glass"]{
     radial-gradient(circle at 50% 105%, #1d9e8a 0, transparent 52%),
     #0d1b2e;
 }
-body[data-theme="glass"] .card,
 body[data-theme="glass"] .adhkar-card,
 body[data-theme="glass"] .adhkar-nav,
 body[data-theme="glass"] .segmented,
@@ -265,12 +264,11 @@ body[data-theme="glass"]::before {
   flex:none;
 }
 
-/* حاوية موضع العداد (يمين / وسط / يسار) */
 .tasbih-stage{
   width:100%;
   display:flex;
   align-items:center;
-  direction:ltr; /* لتحديد اليمين واليسار الفعليين */
+  direction:ltr;
   flex:none;
   padding:2px 8px;
 }
@@ -370,12 +368,12 @@ body[data-theme="glass"]::before {
   border:1px solid var(--glass-border);
   border-radius:24px;
   padding:16px 15px 12px;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
   overflow-y:auto;
   -webkit-overflow-scrolling:touch;
   box-shadow:0 16px 40px #0007, inset 0 1px 0 #ffffff14;
   position:relative;
-  gap:10px;
+  gap:8px;
 }
 .adhkar-card::before{
   content:"";position:absolute;top:0;left:20%;right:20%;height:2px;
@@ -390,36 +388,26 @@ body[data-theme="glass"]::before {
   display:flex;justify-content:center;align-items:flex-start;z-index:5;
 }
 
-/* ضبط أحجام النص حسب طول الذكر ليملأ الإطار بشكل متناسق دون قص */
 .adhkar-text{
-  font-size:clamp(19px, 5.6vw, 25px);
+  font-size:clamp(20px, 5.8vw, 26px);
   font-weight:700;
-  line-height:1.9;
+  line-height:1.95;
   text-align:center;
   color:#fff;
   text-shadow:0 2px 10px #0008;
   width:100%;
   overflow-wrap:break-word;
-  flex:0 1 auto;
+  flex:1 1 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   margin:auto 0;
-  padding:4px 2px;
+  padding:24px 2px 4px;
 }
-.adhkar-text.fit-long{
-  font-size:clamp(17px, 4.9vw, 22px);
-  line-height:1.85;
-}
-.adhkar-text.fit-ayatal{
-  font-size:clamp(16px, 4.5vw, 20.5px);
-  line-height:1.8;
-}
-.adhkar-text.fit-xlong{
-  font-size:clamp(14px, 3.9vw, 18px);
-  line-height:1.75;
-}
-.adhkar-text.fit-xxlong{
-  font-size:clamp(12.5px, 3.4vw, 16px);
-  line-height:1.7;
-}
+.adhkar-text.fit-long{ font-size:clamp(18px, 5.2vw, 23px); line-height:1.9; }
+.adhkar-text.fit-ayatal{ font-size:clamp(17.5px, 5vw, 22px); line-height:1.85; }
+.adhkar-text.fit-xlong{ font-size:clamp(15.5px, 4.4vw, 19.5px); line-height:1.8; }
+.adhkar-text.fit-xxlong{ font-size:clamp(13.5px, 3.8vw, 17px); line-height:1.72; }
 
 .adhkar-badge{
   flex:none;
@@ -491,13 +479,8 @@ body[data-theme="glass"]::before {
   box-shadow:0 0 28px rgba(16,185,129,0.5);
   font-size:38px;
 }
-.adhkar-count-text{
-  font-size:11px;color:var(--muted);font-weight:700;direction:ltr;
-}
-.adhkar-page{
-  font-size:12px;color:var(--primary);font-weight:800;
-  direction:ltr;letter-spacing:1px;
-}
+.adhkar-count-text{font-size:11px;color:var(--muted);font-weight:700;direction:ltr}
+.adhkar-page{font-size:12px;color:var(--primary);font-weight:800;direction:ltr;letter-spacing:1px}
 
 .float-num{
   position:absolute;
@@ -539,7 +522,6 @@ body[data-theme="glass"]::before {
 .setting strong{font-size:13px;display:block}
 .setting small{font-size:11px;color:var(--muted);display:block;margin-top:2px}
 
-/* اختيار موضع العداد مع توضيح بصري لليد */
 .pos-grid{
   display:grid;grid-template-columns:repeat(3,1fr);
   gap:8px;margin-top:10px;direction:ltr;
@@ -656,7 +638,6 @@ body[data-theme="glass"]::before {
 
       <div class="tasbih-display" id="tasbihDisplay">سُبْحَانَ اللَّهِ</div>
 
-      <!-- حاوية موضع العداد حسب اليد -->
       <div class="tasbih-stage pos-center" id="tasbihStage">
         <div class="tasbih-ring-wrap">
           <div class="tasbih-ring" id="tasbihRing"></div>
@@ -733,7 +714,7 @@ body[data-theme="glass"]::before {
     <div class="setting">
       <div>
         <strong>الاهتزاز</strong>
-        <small>قصير للعدّ (20ms) وطويل عند إكمال العدد (140ms)</small>
+        <small>قصير مع كل ضغطة (55ms) وطويل عند إكمال العدد (240ms)</small>
       </div>
       <label class="switch"><input type="checkbox" id="setVibrate" checked><span></span></label>
     </div>
@@ -746,7 +727,6 @@ body[data-theme="glass"]::before {
       <label class="switch"><input type="checkbox" id="setSound" checked><span></span></label>
     </div>
 
-    <!-- موضع عداد المسبحة حسب اليد -->
     <div class="setting" style="flex-direction:column;align-items:stretch">
       <strong>موضع زر عدّاد المسبحة (حسب اليد)</strong>
       <small>اختر الجهة الأنسب ليدك الممسكة بالهاتف</small>
@@ -789,6 +769,8 @@ body[data-theme="glass"]::before {
 <div class="toast" id="toast"></div>
 
 <script>
+const STORAGE_KEY = 'misbahaty_state_v11';
+
 const TASBIH_DHIKRS = [
   { id: 'subhan', text: 'سُبْحَانَ اللَّهِ', short: 'سبحان الله' },
   { id: 'hamd', text: 'الْحَمْدُ لِلَّهِ', short: 'الحمد لله' },
@@ -862,7 +844,7 @@ let state = {
   pane: 'tasbih',
   tDhikrId: TASBIH_DHIKRS[0].id,
   tCount: 0, tRound: 0, tTotal: 0, tTarget: 100,
-  counterPos: 'center', // left | center | right
+  counterPos: 'center',
   vibrateOn: true,
   soundOn: true,
   theme: 'classic',
@@ -876,18 +858,28 @@ let state = {
 
 function loadState() {
   try {
-    const s = JSON.parse(localStorage.getItem('tasbih_adhkar_v10') || '{}');
+    let raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) {
+      const oldKeys = ['tasbih_adhkar_v10', 'tasbih_adhkar_v9', 'tasbih_adhkar_v8', 'tasbih_adhkar_v7'];
+      for (const k of oldKeys) {
+        const v = localStorage.getItem(k);
+        if (v) { raw = v; break; }
+      }
+    }
+    const s = raw ? JSON.parse(raw) : {};
     Object.assign(state, s);
     if (!state.adhkarCounts) state.adhkarCounts = { morning: [], evening: [] };
     if (!state.adhkarCounts.morning || state.adhkarCounts.morning.length !== ADHKAR.morning.length)
       state.adhkarCounts.morning = ADHKAR.morning.map(() => 0);
     if (!state.adhkarCounts.evening || state.adhkarCounts.evening.length !== ADHKAR.evening.length)
       state.adhkarCounts.evening = ADHKAR.evening.map(() => 0);
+    if (typeof state.vibrateOn !== 'boolean') state.vibrateOn = true;
+    if (typeof state.soundOn !== 'boolean') state.soundOn = true;
   } catch (e) {}
 }
 
 function saveState() {
-  try { localStorage.setItem('tasbih_adhkar_v10', JSON.stringify(state)); } catch (e) {}
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
 }
 
 let audioCtx = null;
@@ -906,8 +898,8 @@ function playClick() {
   } catch (e) {}
 }
 
-// اهتزاز يعمل عبر جسر Android الأصلي أولاً ثم المتصفح
-function vibrate(ms = 20) {
+// اهتزاز محسّن: قصير واضح (55ms) وطويل (240ms)
+function vibrate(ms = 55) {
   if (!state.vibrateOn) return;
   try {
     if (window.AndroidVibrate && typeof window.AndroidVibrate.vibrate === 'function') {
@@ -916,7 +908,9 @@ function vibrate(ms = 20) {
     }
   } catch (e) {}
   try {
-    if (navigator.vibrate) navigator.vibrate(ms);
+    if (navigator.vibrate) {
+      navigator.vibrate(ms);
+    }
   } catch (e) {}
 }
 
@@ -938,16 +932,21 @@ function applyCounterPos(pos) {
     b.classList.toggle('active', b.dataset.pos === pos));
 }
 
+function applyPaneUI() {
+  document.querySelectorAll('.seg-btn').forEach(x =>
+    x.classList.toggle('active', x.dataset.pane === state.pane));
+  $('paneTasbih').classList.toggle('active', state.pane === 'tasbih');
+  $('paneAdhkar').classList.toggle('active', state.pane === 'adhkar');
+  $('adhkarSubTabs').style.display = state.pane === 'adhkar' ? 'flex' : 'none';
+}
+
 document.querySelectorAll('.seg-btn').forEach(btn => {
   btn.onclick = () => {
-    const pane = btn.dataset.pane;
-    state.pane = pane;
-    document.querySelectorAll('.seg-btn').forEach(x => x.classList.toggle('active', x === btn));
-    $('paneTasbih').classList.toggle('active', pane === 'tasbih');
-    $('paneAdhkar').classList.toggle('active', pane === 'adhkar');
-    $('adhkarSubTabs').style.display = pane === 'adhkar' ? 'flex' : 'none';
+    state.pane = btn.dataset.pane;
+    applyPaneUI();
     saveState();
-    if (pane === 'adhkar') renderAdhkar();
+    if (state.pane === 'adhkar') renderAdhkar();
+    else renderTasbih();
   };
 });
 
@@ -1000,6 +999,11 @@ function renderTasbih() {
     $('tasbihSub').textContent = '∞ بلا حد';
   }
   $('tTargetSelect').value = String(state.tTarget);
+
+  // تحديث زر الذكر النشط
+  document.querySelectorAll('.t-dhikr-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === d.short);
+  });
 }
 
 $('tTargetSelect').onchange = e => {
@@ -1016,11 +1020,11 @@ $('tasbihBtn').onclick = () => {
   if (state.tTarget > 0 && state.tCount >= state.tTarget) {
     state.tRound++;
     state.tCount = 0;
-    vibrate(140); // اهتزاز طويل عند إكمال الهدف/الدورة
+    vibrate(240);
     playClick();
     showToast(`✓ أكملت ${state.tTarget} — الدورات: ${state.tRound}`);
   } else {
-    vibrate(18);  // اهتزاز قصير مع كل ضغطة
+    vibrate(55);
     playClick();
   }
   renderTasbih();
@@ -1036,6 +1040,7 @@ $('tUndo').onclick = () => {
     state.tCount = state.tTarget > 0 ? state.tTarget - 1 : 0;
     state.tTotal = Math.max(0, state.tTotal - 1);
   }
+  vibrate(55);
   renderTasbih();
   saveState();
 };
@@ -1046,6 +1051,7 @@ $('tReset').onclick = () => {
   state.tCount = 0;
   state.tRound = 0;
   state.tTotal = 0;
+  vibrate(55);
   renderTasbih();
   saveState();
   showToast('تم التصفير');
@@ -1068,18 +1074,16 @@ function spawnFloatNumber(text) {
   setTimeout(() => el.remove(), 850);
 }
 
-/* ضبط حجم نص الذكر بدقة ليملأ الإطار دون أن يخرج منه */
 function applyTextFit(el, text) {
   el.classList.remove('fit-long', 'fit-ayatal', 'fit-xlong', 'fit-xxlong');
   const len = text.length;
-  if (len > 520) {
+  if (len > 480) {
     el.classList.add('fit-xxlong');
-  } else if (len > 350) {
+  } else if (len > 330) {
     el.classList.add('fit-xlong');
-  } else if (len > 220) {
-    // مثل آية الكرسي (~255 حرفاً)
+  } else if (len > 190) {
     el.classList.add('fit-ayatal');
-  } else if (len > 130) {
+  } else if (len > 110) {
     el.classList.add('fit-long');
   }
 }
@@ -1127,20 +1131,19 @@ function adhkarIncrement() {
   spawnFloatNumber(newCount);
 
   if (newCount >= item.count) {
-    vibrate(140); // اهتزاز طويل عند الوصول لعدد المرات
+    vibrate(240);
     saveState();
     renderAdhkar();
-    showToast('✓ أحسنت، انتقل للذكر التالي');
 
     if (state.adhkarIndex < list.length - 1) {
       setTimeout(() => {
         state.adhkarIndex++;
         saveState();
         renderAdhkar();
-      }, 950);
+      }, 800);
     }
   } else {
-    vibrate(18); // اهتزاز قصير مع الضغطة العادية
+    vibrate(55);
     saveState();
     renderAdhkar();
   }
@@ -1164,7 +1167,6 @@ $('adhkarPrev').onclick = () => {
   }
 };
 
-/* اختيار موضع العداد */
 document.querySelectorAll('.pos-option').forEach(btn => {
   btn.onclick = () => {
     applyCounterPos(btn.dataset.pos);
@@ -1194,8 +1196,8 @@ $('settingsModal').onclick = e => {
 $('setVibrate').onchange = e => {
   state.vibrateOn = e.target.checked;
   if (state.vibrateOn) {
-    vibrate(140);
-    setTimeout(() => vibrate(18), 220);
+    vibrate(240);
+    setTimeout(() => vibrate(55), 320);
     showToast('تم تفعيل الاهتزاز');
   }
   saveState();
@@ -1215,15 +1217,18 @@ document.querySelectorAll('.theme-btn').forEach(btn => {
   };
 });
 
+// حفظ الحالة فوراً عند الخروج أو تصغير التطبيق
+window.addEventListener('beforeunload', saveState);
+window.addEventListener('pagehide', saveState);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) saveState();
+});
+
+/* ===== التهيئة واستعادة آخر ذكر/عداد ===== */
 loadState();
 document.body.dataset.theme = state.theme || 'classic';
 applyCounterPos(state.counterPos || 'center');
-
-document.querySelectorAll('.seg-btn').forEach(x =>
-  x.classList.toggle('active', x.dataset.pane === state.pane));
-$('paneTasbih').classList.toggle('active', state.pane === 'tasbih');
-$('paneAdhkar').classList.toggle('active', state.pane === 'adhkar');
-$('adhkarSubTabs').style.display = state.pane === 'adhkar' ? 'flex' : 'none';
+applyPaneUI();
 
 document.querySelectorAll('.sub-btn').forEach(x =>
   x.classList.toggle('active', x.dataset.period === state.period));

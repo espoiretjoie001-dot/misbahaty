@@ -1,55 +1,42 @@
 package com.misbahaty.app;
 
+import android.content.Context;
+import android.os.Build;
 import android.os.Bundle;
-import android.speech.tts.TextToSpeech;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
-import java.util.Locale;
 
 public class MainActivity extends BridgeActivity {
-    private TextToSpeech tts;
-    private boolean ttsReady = false;
+    private Vibrator vibrator;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        tts = new TextToSpeech(this, status -> {
-            if (status == TextToSpeech.SUCCESS) {
-                int res = tts.setLanguage(new Locale("ar"));
-                if (res == TextToSpeech.LANG_MISSING_DATA || res == TextToSpeech.LANG_NOT_SUPPORTED) {
-                    tts.setLanguage(new Locale("ar", "SA"));
-                }
-                tts.setSpeechRate(0.95f);
-                ttsReady = true;
-            }
-        });
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            VibratorManager vm = (VibratorManager) getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+            vibrator = vm.getDefaultVibrator();
+        } else {
+            vibrator = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
+        }
 
         WebView webView = getBridge().getWebView();
-        webView.addJavascriptInterface(new TTSBridge(), "AndroidTTS");
+        webView.addJavascriptInterface(new VibrateBridge(), "AndroidVibrate");
     }
 
-    public class TTSBridge {
+    public class VibrateBridge {
         @JavascriptInterface
-        public void speak(String text) {
-            if (ttsReady && tts != null) {
-                tts.speak(text, TextToSpeech.QUEUE_FLUSH, null, "tasbih");
+        public void vibrate(int ms) {
+            if (vibrator == null || !vibrator.hasVibrator()) return;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE));
+            } else {
+                vibrator.vibrate(ms);
             }
         }
-
-        @JavascriptInterface
-        public void stop() {
-            if (tts != null) tts.stop();
-        }
-    }
-
-    @Override
-    public void onDestroy() {
-        if (tts != null) {
-            tts.stop();
-            tts.shutdown();
-        }
-        super.onDestroy();
     }
 }

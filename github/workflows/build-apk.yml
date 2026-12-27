@@ -2,14 +2,14 @@ name: Build APK
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -23,22 +23,28 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Install Capacitor dependencies
+      - name: Install dependencies
         run: npm install
+
+      - name: Prepare www folder
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
 
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Replace MainActivity.java with TTS bridge
+        run: |
+          mkdir -p android/app/src/main/java/com/misbahaty/app
+          cp MainActivity.java android/app/src/main/java/com/misbahaty/app/MainActivity.java
+
+      - name: Add VIBRATE permission
+        run: |
+          sed -i 's|<application|<uses-permission android:name="android.permission.VIBRATE" />\n    <application|' android/app/src/main/AndroidManifest.xml
+
       - name: Sync Capacitor
         run: npx cap sync android
-
-      - name: Copy custom MainActivity.java
-        run: |
-          cp android/app/src/main/java/com/yourname/tasbih/MainActivity.java \
-             android/app/src/main/java/com/yourname/tasbih/MainActivity.java || true
-          # أو استخدم مساراً صحيحاً:
-          # mkdir -p android/app/src/main/java/com/yourname/tasbih
-          # cp MainActivity.java android/app/src/main/java/com/yourname/tasbih/MainActivity.java
 
       - name: Build APK
         run: |
@@ -49,5 +55,5 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: tasbih-debug-apk
+          name: misbahaty-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk

@@ -17,6 +17,7 @@
   --primary-glow:rgba(56, 189, 248, 0.38);
   --accent:#f59e0b;
   --success:#10b981;
+  --danger:#ef4444;
 }
 
 body[data-theme="classic"]{
@@ -218,7 +219,7 @@ body[data-theme="glass"]::before {
   box-shadow:inset 0 0 0 1px var(--primary), 0 4px 12px #0004;
 }
 
-.sub-seg{display:flex;gap:8px;flex:none;justify-content:center}
+.sub-seg{display:flex;gap:8px;flex:none;justify-content:center;align-items:center}
 .sub-btn{
   padding:5px 16px;border-radius:20px;
   background:var(--glass);
@@ -387,7 +388,6 @@ body[data-theme="glass"]::before {
   display:flex;justify-content:center;align-items:flex-start;z-index:5;
 }
 
-/* حاوية النص التي تأخذ كامل المساحة المتاحة للتمدد التلقائي */
 .adhkar-text-wrap{
   flex:1;min-height:0;width:100%;
   display:flex;
@@ -596,6 +596,27 @@ body[data-theme="glass"]::before {
   touch-action:manipulation;
 }
 
+.reset-all-btn{
+  width:100%;margin-top:14px;padding:12px;
+  border-radius:14px;
+  background:rgba(239,68,68,0.15);
+  border:1px solid rgba(239,68,68,0.5);
+  color:#fca5a5;font-weight:800;font-size:13px;
+  cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+}
+.reset-all-btn:active{transform:scale(.98)}
+
+.reset-mini-btn{
+  padding:5px 12px;border-radius:20px;
+  background:rgba(239,68,68,0.14);
+  border:1px solid rgba(239,68,68,0.45);
+  color:#fca5a5;font-size:11px;font-weight:700;
+  cursor:pointer;touch-action:manipulation;
+  display:flex;align-items:center;gap:4px;
+}
+.reset-mini-btn:active{transform:scale(.95)}
+
 .toast{
   position:fixed;bottom:26px;left:50%;
   transform:translateX(-50%) translateY(80px);
@@ -627,9 +648,11 @@ body[data-theme="glass"]::before {
     <button class="seg-btn" data-pane="adhkar" type="button">🌅 الأذكار</button>
   </div>
 
+  <!-- شريط الصباح/المساء + زر الرجوع من البداية للأذكار -->
   <div class="sub-seg" id="adhkarSubTabs" style="display:none">
     <button class="sub-btn active" data-period="morning" type="button">☀️ الصباح</button>
     <button class="sub-btn" data-period="evening" type="button">🌙 المساء</button>
+    <button class="reset-mini-btn" id="adhkarResetBtn" type="button">↺ من البداية</button>
   </div>
 
   <div class="main-area">
@@ -765,6 +788,8 @@ body[data-theme="glass"]::before {
       </div>
     </div>
 
+    <button class="reset-all-btn" id="resetAllBtn" type="button">🗑 تصفير الكل والبدء من البداية</button>
+
     <button class="modal-close" id="closeSettings" type="button">إغلاق</button>
   </div>
 </div>
@@ -772,7 +797,7 @@ body[data-theme="glass"]::before {
 <div class="toast" id="toast"></div>
 
 <script>
-const STORAGE_KEY = 'misbahaty_state_v12';
+const STORAGE_KEY = 'misbahaty_state_v13';
 
 const TASBIH_DHIKRS = [
   { id: 'subhan', text: 'سُبْحَانَ اللَّهِ', short: 'سبحان الله' },
@@ -863,7 +888,7 @@ function loadState() {
   try {
     let raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      const oldKeys = ['misbahaty_state_v11', 'tasbih_adhkar_v10', 'tasbih_adhkar_v9', 'tasbih_adhkar_v8', 'tasbih_adhkar_v7'];
+      const oldKeys = ['misbahaty_state_v12', 'misbahaty_state_v11', 'tasbih_adhkar_v10', 'tasbih_adhkar_v9'];
       for (const k of oldKeys) {
         const v = localStorage.getItem(k);
         if (v) { raw = v; break; }
@@ -965,6 +990,19 @@ document.querySelectorAll('.sub-btn').forEach(btn => {
   };
 });
 
+/* زر الرجوع من البداية في الأذكار (للفترة الحالية) */
+$('adhkarResetBtn').onclick = () => {
+  const periodName = state.period === 'morning' ? 'الصباح' : 'المساء';
+  if (!confirm(`هل تريد تصفير عدّادات أذكار ${periodName} والرجوع إلى الذكر الأول؟`)) return;
+  state.adhkarCounts[state.period] = ADHKAR[state.period].map(() => 0);
+  state.adhkarIndex = 0;
+  vibrate(55);
+  saveState();
+  renderAdhkar();
+  requestAnimationFrame(() => requestAnimationFrame(fitAdhkarText));
+  showToast(`تم الرجوع لبداية أذكار ${periodName}`);
+};
+
 function renderTasbihTabs() {
   const host = $('tasbihDhikrs');
   host.innerHTML = '';
@@ -1051,14 +1089,14 @@ $('tUndo').onclick = () => {
 
 $('tReset').onclick = () => {
   if (state.tCount === 0 && state.tRound === 0) return;
-  if (!confirm('هل تريد تصفير العدّاد؟')) return;
+  if (!confirm('هل تريد تصفير عدّاد المسبحة (العدد والدورات والمجموع)؟')) return;
   state.tCount = 0;
   state.tRound = 0;
   state.tTotal = 0;
   vibrate(55);
   renderTasbih();
   saveState();
-  showToast('تم التصفير');
+  showToast('تم تصفير المسبحة');
 };
 
 function countText(n) {
@@ -1078,7 +1116,6 @@ function spawnFloatNumber(text) {
   setTimeout(() => el.remove(), 850);
 }
 
-/* ===== التمدد الديناميكي الدقيق لنص الذكر ليملأ الإطار ===== */
 function fitAdhkarText() {
   const wrap = $('adhkarTextWrap');
   const el = $('adhkarText');
@@ -1088,7 +1125,6 @@ function fitAdhkarText() {
   const availH = wrap.clientHeight;
   if (availW <= 0 || availH <= 0) return;
 
-  // نبدأ من حجم كبير ثم نقلل 1px تدريجياً حتى يتناسب تماماً مع الإطار
   let size = 38;
   el.style.fontSize = size + 'px';
   el.style.lineHeight = '1.85';
@@ -1178,6 +1214,31 @@ $('adhkarPrev').onclick = () => {
     saveState();
     renderAdhkar();
   }
+};
+
+/* تصفير الكل والبدء من البداية من الإعدادات */
+$('resetAllBtn').onclick = () => {
+  if (!confirm('هل تريد تصفير الكل (المسبحة + أذكار الصباح والمساء) والبدء من البداية؟')) return;
+  state.tCount = 0;
+  state.tRound = 0;
+  state.tTotal = 0;
+  state.tTarget = 100;
+  state.tDhikrId = TASBIH_DHIKRS[0].id;
+
+  state.adhkarCounts.morning = ADHKAR.morning.map(() => 0);
+  state.adhkarCounts.evening = ADHKAR.evening.map(() => 0);
+  state.adhkarIndex = 0;
+  state.period = 'morning';
+
+  document.querySelectorAll('.sub-btn').forEach(x =>
+    x.classList.toggle('active', x.dataset.period === 'morning'));
+
+  vibrate(240);
+  saveState();
+  renderTasbih();
+  renderAdhkar();
+  $('settingsModal').classList.remove('open');
+  showToast('تم تصفير الكل والبدء من البداية');
 };
 
 document.querySelectorAll('.pos-option').forEach(btn => {
